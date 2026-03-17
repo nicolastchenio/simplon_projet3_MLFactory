@@ -73,5 +73,6 @@ def predict(input: IrisInput):
         input.petal_width
     ]], columns=["sepal length (cm)", "sepal width (cm)", "petal length (cm)", "petal width (cm)"])
 
+    probabilities = model._model_impl.predict_proba(input_df)[0].tolist()
     prediction = model.predict(input_df)
-    return {"prediction": int(prediction[0]), "model_version": state["version"]}
+    return {"prediction": int(prediction[0]), "model_version": state["version"], "probabilities": probabilities}

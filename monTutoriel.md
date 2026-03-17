@@ -444,3 +444,57 @@ Pour Tester :
 - curl -X POST "http://127.0.0.1:8000/predict" ^
      -H "Content-Type: application/json" ^
      -d "{\"sepal_length\":5.1,\"sepal_width\":3.5,\"petal_length\":1.4,\"petal_width\":0.2}"
+
+9) app.py => streamlit
+```
+# src/front/app.py
+import streamlit as st
+import requests
+
+# ----------------------------
+# Configuration de l'API
+# ----------------------------
+API_URL = "http://api:8000"  # si tu lances via Docker Compose
+# Pour tester localement depuis Windows, tu peux remplacer par "http://127.0.0.1:8000"
+
+st.set_page_config(page_title="Iris Prediction", layout="centered")
+
+st.title("Prédiction des fleurs Iris avec MLflow")
+
+st.markdown(
+    """
+    Entrez les mesures d'une fleur Iris pour obtenir la prédiction du modèle Logistic Regression.
+    """
+)
+
+# ----------------------------
+# Saisie des caractéristiques
+# ----------------------------
+sepal_length = st.number_input("Longueur du sépale (cm)", 0.0, 10.0, 5.1)
+sepal_width = st.number_input("Largeur du sépale (cm)", 0.0, 10.0, 3.5)
+petal_length = st.number_input("Longueur du pétale (cm)", 0.0, 10.0, 1.4)
+petal_width = st.number_input("Largeur du pétale (cm)", 0.0, 10.0, 0.2)
+
+if st.button("Prédire"):
+    payload = {
+        "sepal_length": sepal_length,
+        "sepal_width": sepal_width,
+        "petal_length": petal_length,
+        "petal_width": petal_width
+    }
+
+    try:
+        response = requests.post(f"{API_URL}/predict", json=payload)
+        response.raise_for_status()
+        data = response.json()
+
+        st.success(f"Prédiction: **{data['prediction']}** (version modèle: {data['model_version']})")
+
+    except requests.exceptions.RequestException as e:
+        st.error(f"Erreur lors de l'appel à l'API: {e}")
+```
+
+Pour lancer streamlit
+```
+streamlit run src/front/app.py
+```
