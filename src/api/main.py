@@ -14,7 +14,7 @@ load_dotenv()
 
 MLFLOW_URI = os.environ.get("MLFLOW_TRACKING_URI", "http://localhost:5000")
 MODEL_NAME = os.environ.get("MODEL_NAME", "iris_model")
-MODEL_ALIAS = os.environ.get("MODEL_ALIAS", "Production")
+MODEL_ALIAS = os.environ.get("MODEL_ALIAS", "production")
 
 # ----------------------------
 # Initialisation MLflow

@@ -6,7 +6,9 @@ from mlflow.tracking import MlflowClient
 import boto3
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+# from sklearn.linear_model import LogisticRegression
+from sklearn.ensemble import RandomForestClassifier
+
 
 load_dotenv()  # charge automatiquement les variables depuis .env
 mlflow.set_tracking_uri(os.environ["MLFLOW_TRACKING_URI"])
@@ -38,7 +40,8 @@ def train_and_register():
         random_state=42
     )
 
-    model = LogisticRegression(max_iter=200)
+    # model = LogisticRegression(max_iter=200)
+    model = RandomForestClassifier()
 
     with mlflow.start_run():
         model.fit(X_train, y_train)
@@ -58,11 +61,11 @@ def train_and_register():
         stages=["None"]
     )[0].version
 
-    client.set_registered_model_alias(
-        model_name,
-        "Production",
-        latest_version
-    )
+    # client.set_registered_model_alias(
+    #     model_name,
+    #     "production",
+    #     latest_version
+    # )
 
     print("Modèle enregistré. Version:", latest_version)
 
