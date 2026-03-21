@@ -498,3 +498,31 @@ Pour lancer streamlit
 ```
 streamlit run src/front/app.py
 ```
+
+# modification du fichier src\train\train.py #
+
+pour avoir plus de modulariter j ai modifié ce fichier pour pouvoir gerer via des arguments le model et le tag production dans les commande executer dans le terminal.
+```
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "--model",
+        type=str,
+        required=True,
+        choices=["logistic", "randomforest"],
+        help="Type de modèle à entraîner"
+    )
+
+    parser.add_argument(
+        "--production",
+        action="store_true",
+        help="Mettre le modèle en production"
+    )
+
+    args = parser.parse_args()
+
+    prepare_minio()
+    train_and_register(args.model, args.production)
+
+```
